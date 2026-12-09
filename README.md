@@ -33,9 +33,10 @@ analyses of that version is kept unchanged (`run.py`, `src/analysis/`, `scripts/
 | `environment/` | conda environments: `llm_env` (all models except qwen-7b), `qwen7_env` (qwen-7b), `opencompass` (benchmarks) |
 
 The raw per-run outputs (geometry results for 97 runs, probe scores, WiC and GSM8K predictions, benchmark
-predictions, and the 10,000-permutation results) are too large for this repository and are archived on Zenodo
-(link added on release). Scripts read them from `results/analysis/_finetune/`; copy the archive there to
-re-run the analyses.
+predictions, and the 10,000-permutation results) are not included in this repository because of their size; they
+are available from the authors on request. This repository contains the code and the processed outputs behind
+every number of the paper (`results/tables/neurocomputing/`). Scripts read the raw outputs from
+`results/analysis/_finetune/`.
 
 ## The dataset
 
@@ -82,9 +83,11 @@ the analysis scripts (last block) need only the saved results and run on a CPU.
 | Fig. 2 | alignment across layers | `fig2_alignment.py` |
 | §6.4 | 11- and 10-benchmark means | `aggregate_broad.py` |
 | §6, Table 5, Tables B.2–B.4, Fig. 3 | all Section 6 numbers | `section6_numbers.py` then `section6_tables.py results/analysis/_finetune/section6/report.txt <out_dir>` |
+| §7.3 | sensitivity: 47 words without good/lost/board; WiC overlap with the objective's words | `sensitivity_10dec.py` |
+| §7.3 | which occurrence carries the SemCor tag when the target word occurs twice | `check_repeated_targets.py` (needs nltk) |
 
 The outputs of the analysis scripts used for the paper are in `results/tables/neurocomputing/`; re-running the
-scripts on the Zenodo archive reproduces them byte for byte (checked for Sections 5 and 6).
+scripts on the raw per-run outputs reproduces them byte for byte (checked for Sections 5 and 6).
 
 The pull loss is selected with `--loss ta_pull`; `ta_pull` is its internal name and appears in the names of the
 result files, and `ta_pull_shuf` marks the control runs. Other loss variants in the code (`--loss ta`,
@@ -103,6 +106,6 @@ Code: MIT (`LICENSE`). Dataset and results: CC BY 4.0, with the SemCor/WordNet n
   author  = {Laaouina, Ahmed Charif and Jiang, Shuoran and Chen, Qingcai},
   journal = {Neurocomputing},
   year    = {2026},
-  note    = {In preparation}
+  note    = {Submitted}
 }
 ```

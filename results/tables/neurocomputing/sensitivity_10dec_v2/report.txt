@@ -1,0 +1,51 @@
+Inputs: results/analysis/_finetune/collapse_validate, results/analysis/_finetune/probe_validate, results/analysis/_finetune/wic_eval; words removed in Part 1: ['good', 'lost', 'board']
+=== Part 1a. Geometry over 50 vs 47 words (good, lost, board removed); pull runs, regularised layers ===
+  exact: raw, word, other_pc3_oos, decomposition. partial: other_pc3 (directions NOT refitted). not reconstructed: permutation tests, pooled cosines.
+  [50 words] other_pc3 pull 0.023-0.061 (ref 0.086-0.094); all 15 bootstrap lower bounds > 0: True (smallest 0.012); every seed-paired difference < 0: True
+  [50 words] other_pc3_oos lower bounds > 0: True; raw Sep pull max 2.94e-05
+  [50 words] decomposition: log identity defined in 45/45 runs; share of r median 0.890 (range 0.786-0.955); share of C median 0.099; remainder median +0.008
+  [47 words] other_pc3 pull 0.022-0.057 (ref 0.083-0.091); all 15 bootstrap lower bounds > 0: True (smallest 0.010); every seed-paired difference < 0: True
+  [47 words] other_pc3_oos lower bounds > 0: True; raw Sep pull max 2.75e-05
+  [47 words] decomposition: log identity defined in 45/45 runs; share of r median 0.885 (range 0.750-0.954); share of C median 0.113; remainder median +0.005
+
+=== Part 1b. Linear probes over 50 vs 47 words (exact; probes not refitted) ===
+  [50 words] diff -0.129 to -0.048; all CIs exclude 0: True; Holm-significant 12/15 (['llama-3-8b last4', 'llama-3.1-8b last4', 'llama-3.1-8b last8'] not); above null +0.115 to +0.178, all lower bounds > 0: True
+  [47 words] diff -0.128 to -0.053; all CIs exclude 0: True; Holm-significant 15/15 ([] not); above null +0.109 to +0.172, all lower bounds > 0: True
+
+=== Part 2. WiC: overlap of WiC target words with the SemCor words of the objective ===
+  WiC items scored: 634 (4-shot examples from: 4 validation items (held out)); SemCor words: 1000 (objective 949 words / 14796 sentences, matching the training logs; not used by the objective: ['example']; held-out 50)
+  WiC items whose word is 'example': 0
+  overlap_obj_strict     : 111/596 WiC word types, 124/634 items (19.6%)
+  overlap_obj_broad      : 167/596 WiC word types, 185/634 items (29.2%)
+  overlap_heldout_strict : 5/596 WiC word types, 6/634 items (0.9%)
+  overlap_heldout_broad  : 13/596 WiC word types, 14/634 items (2.2%)
+
+  [broad / all] 634 items (317 same-meaning, 317 different)
+    four_shot acc: lower in 12/15; mean change -2.74; Holm-significant: none; Qwen2-7B -3.0 / -9.4 / -9.3
+    four_shot auc: lower in 14/15; mean change -2.44; Holm-significant: none; Qwen2-7B -3.4 / -9.0 / -6.7
+    zero_shot acc: lower in 11/15; mean change -1.91; Holm-significant: none; Qwen2-7B -1.3 / -3.4 / -3.5
+    zero_shot auc: lower in 9/15; mean change -5.28; Holm-significant: ['qwen2-7b last8 -18.9 (Holm 0.015)']; Qwen2-7B -14.5 / -18.9 / -21.5
+
+  [broad / overlap] 185 items (89 same-meaning, 96 different)
+    four_shot acc: lower in 12/15; mean change -2.93; Holm-significant: none; Qwen2-7B -3.4 / -10.6 / -10.1
+    four_shot auc: lower in 14/15; mean change -3.30; Holm-significant: none; Qwen2-7B -6.9 / -12.2 / -9.6
+    zero_shot acc: lower in 15/15; mean change -2.46; Holm-significant: ['qwen2.5-7b last10 -11.2 (Holm 0.016)']; Qwen2-7B -1.4 / -3.6 / -3.6
+    zero_shot auc: lower in 8/15; mean change -6.36; Holm-significant: ['qwen2-7b last8 -23.3 (Holm 0.003)']; Qwen2-7B -19.3 / -23.3 / -28.3
+
+  [broad / no_overlap] 449 items (228 same-meaning, 221 different)
+    four_shot acc: lower in 12/15; mean change -2.67; Holm-significant: none; Qwen2-7B -2.8 / -8.8 / -8.9
+    four_shot auc: lower in 15/15; mean change -2.19; Holm-significant: none; Qwen2-7B -2.2 / -7.7 / -5.7
+    zero_shot acc: lower in 11/15; mean change -1.69; Holm-significant: none; Qwen2-7B -1.3 / -3.3 / -3.5
+    zero_shot auc: lower in 10/15; mean change -4.87; Holm-significant: ['qwen2-7b last8 -17.1 (Holm 0.033)']; Qwen2-7B -12.6 / -17.1 / -18.4
+
+  [strict / overlap] 124 items (63 same-meaning, 61 different)
+    four_shot acc: lower in 15/15; mean change -3.08; Holm-significant: none; Qwen2-7B -2.7 / -9.9 / -8.3
+    four_shot auc: lower in 11/15; mean change -3.85; Holm-significant: none; Qwen2-7B -9.6 / -14.8 / -12.1
+    zero_shot acc: lower in 12/15; mean change -1.97; Holm-significant: ['qwen2.5-7b last10 -10.2 (Holm 0.010)']; Qwen2-7B +1.6 / -1.6 / +0.0
+    zero_shot auc: lower in 8/15; mean change -6.72; Holm-significant: ['qwen2-7b last8 -24.7 (Holm 0.048)']; Qwen2-7B -20.3 / -24.7 / -29.1
+
+  [strict / no_overlap] 510 items (254 same-meaning, 256 different)
+    four_shot acc: lower in 12/15; mean change -2.66; Holm-significant: ['llama-3-8b last4 -1.5 (Holm 0.028)']; Qwen2-7B -3.1 / -9.2 / -9.5
+    four_shot auc: lower in 15/15; mean change -2.16; Holm-significant: none; Qwen2-7B -2.3 / -7.9 / -5.8
+    zero_shot acc: lower in 11/15; mean change -1.90; Holm-significant: none; Qwen2-7B -2.0 / -3.8 / -4.4
+    zero_shot auc: lower in 9/15; mean change -4.98; Holm-significant: ['qwen2-7b last8 -17.6 (Holm 0.022)']; Qwen2-7B -13.2 / -17.6 / -20.0

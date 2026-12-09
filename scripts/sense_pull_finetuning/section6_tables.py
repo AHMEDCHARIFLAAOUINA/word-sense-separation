@@ -127,12 +127,13 @@ tb += r"""
 \centering
 \caption{GSM8K per model and layer setting: stop-rule accuracy (\%) of the pretrained / reference model (reference:
 mean of seeds 0--2), pull minus reference (points; mean (SD) over three seeds), and the share of the pull runs' outputs
-(\%, seeds 0/1/2) that the stop rule cut because the model continued with a new question.}
+(\%, seeds 0/1/2) that the stop rule cut additionally (new questions in formats other than a new line beginning
+with ``\texttt{Question:}'', which is cut during generation for every run).}
 \label{tab:gsm8k}
 \footnotesize
 \begin{tabular}{@{}llccc@{}}
 \toprule
-Model & Setting & Pretrained / reference & $\Delta$ accuracy & Continued (\%) \\
+Model & Setting & Pretrained / reference & $\Delta$ accuracy & Additional cuts (\%) \\
 \midrule
 """ + "\n".join(LG[:-1]) + "\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n"
 (out / "table_wic_gsm8k.tex").write_text(tb)

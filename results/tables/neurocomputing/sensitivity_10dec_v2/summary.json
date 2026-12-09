@@ -1,0 +1,12 @@
+{
+ "dropped_words": [
+  "good",
+  "lost",
+  "board"
+ ],
+ "n_geometry_rows": 30,
+ "n_decomposition_rows": 90,
+ "n_probe_rows": 30,
+ "n_wic_items": 634,
+ "n_wic_setting_rows": 300
+}
