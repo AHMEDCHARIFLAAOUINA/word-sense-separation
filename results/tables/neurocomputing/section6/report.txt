@@ -1,0 +1,165 @@
+consistency: probe word set 50 words in every run; WiC items 1268 (setting x item) in every run; GSM8K items [1319]
+=== A. Linear probes (accuracy; seeds averaged per word, then layers; 95% bootstrap CI and sign-flip test over the 50 words) ===
+empirical null accuracy over all runs, words and null layers: mean 0.489, 5-95% 0.415-0.565 (n = 14400)
+  llama-3-8b    last4   ref 0.724 pull 0.671 diff -0.054 [-0.101, -0.007] p 0.0310 Holm 0.0636 down 34/50 seeds [-0.076, -0.041, -0.043] | above null (layers [29, 32]): ref +0.231 [+0.172,+0.288] pull +0.178 [+0.116,+0.240] | middle layer diff -0.026 [-0.051, -0.001] (ref 0.719)
+  llama-3-8b    last8   ref 0.727 pull 0.664 diff -0.063 [-0.110, -0.018] p 0.0083 Holm 0.0415 down 35/50 seeds [-0.081, -0.05, -0.059] | above null (layers [29, 32]): ref +0.231 [+0.172,+0.288] pull +0.169 [+0.104,+0.233] | middle layer diff -0.019 [-0.043, +0.006] (ref 0.719)
+  llama-3-8b    last10  ref 0.729 pull 0.666 diff -0.063 [-0.109, -0.017] p 0.0103 Holm 0.0415 down 36/50 seeds [-0.055, -0.061, -0.073] | above null (layers [23, 29, 32]): ref +0.235 [+0.176,+0.292] pull +0.178 [+0.115,+0.241] | middle layer diff -0.029 [-0.062, +0.005] (ref 0.719)
+  llama-3.1-8b  last4   ref 0.717 pull 0.669 diff -0.049 [-0.091, -0.007] p 0.0283 Holm 0.0636 down 29/50 seeds [-0.05, -0.055, -0.042] | above null (layers [29, 32]): ref +0.227 [+0.168,+0.284] pull +0.178 [+0.114,+0.241] | middle layer diff -0.012 [-0.032, +0.010] (ref 0.723)
+  llama-3.1-8b  last8   ref 0.724 pull 0.676 diff -0.048 [-0.088, -0.009] p 0.0212 Holm 0.0636 down 31/50 seeds [-0.055, -0.045, -0.045] | above null (layers [29, 32]): ref +0.227 [+0.168,+0.284] pull +0.171 [+0.110,+0.232] | middle layer diff -0.016 [-0.038, +0.007] (ref 0.723)
+  llama-3.1-8b  last10  ref 0.725 pull 0.660 diff -0.065 [-0.108, -0.023] p 0.0056 Holm 0.0336 down 34/50 seeds [-0.049, -0.052, -0.095] | above null (layers [23, 29, 32]): ref +0.231 [+0.173,+0.288] pull +0.169 [+0.106,+0.232] | middle layer diff -0.016 [-0.040, +0.009] (ref 0.723)
+  qwen1.5-7b    last4   ref 0.726 pull 0.597 diff -0.129 [-0.178, -0.078] p 0.0001 Holm 0.0015 down 42/50 seeds [-0.129, -0.123, -0.135] | above null (layers [29, 32]): ref +0.229 [+0.170,+0.287] pull +0.115 [+0.064,+0.167] | middle layer diff -0.108 [-0.157, -0.058] (ref 0.737)
+  qwen1.5-7b    last8   ref 0.727 pull 0.608 diff -0.120 [-0.169, -0.069] p 0.0001 Holm 0.0015 down 42/50 seeds [-0.128, -0.106, -0.125] | above null (layers [29, 32]): ref +0.229 [+0.170,+0.287] pull +0.118 [+0.065,+0.171] | middle layer diff -0.106 [-0.157, -0.057] (ref 0.737)
+  qwen1.5-7b    last10  ref 0.727 pull 0.603 diff -0.124 [-0.173, -0.074] p 0.0001 Holm 0.0015 down 42/50 seeds [-0.124, -0.106, -0.141] | above null (layers [23, 29, 32]): ref +0.231 [+0.171,+0.289] pull +0.117 [+0.066,+0.169] | middle layer diff -0.113 [-0.166, -0.062] (ref 0.737)
+  qwen2-7b      last4   ref 0.716 pull 0.615 diff -0.101 [-0.153, -0.049] p 0.0003 Holm 0.0033 down 37/50 seeds [-0.091, -0.095, -0.118] | above null (layers [25, 28]): ref +0.221 [+0.161,+0.279] pull +0.129 [+0.072,+0.186] | middle layer diff -0.074 [-0.121, -0.026] (ref 0.723)
+  qwen2-7b      last8   ref 0.723 pull 0.621 diff -0.102 [-0.155, -0.049] p 0.0005 Holm 0.0045 down 38/50 seeds [-0.099, -0.101, -0.105] | above null (layers [25, 28]): ref +0.221 [+0.161,+0.279] pull +0.125 [+0.067,+0.182] | middle layer diff -0.083 [-0.133, -0.032] (ref 0.723)
+  qwen2-7b      last10  ref 0.722 pull 0.639 diff -0.083 [-0.127, -0.038] p 0.0005 Holm 0.0045 down 39/50 seeds [-0.088, -0.075, -0.086] | above null (layers [19, 25, 28]): ref +0.222 [+0.162,+0.280] pull +0.145 [+0.088,+0.201] | middle layer diff -0.078 [-0.126, -0.028] (ref 0.723)
+  qwen2.5-7b    last4   ref 0.719 pull 0.648 diff -0.071 [-0.117, -0.026] p 0.0039 Holm 0.0273 down 35/50 seeds [-0.095, -0.045, -0.073] | above null (layers [25, 28]): ref +0.218 [+0.158,+0.276] pull +0.160 [+0.100,+0.222] | middle layer diff -0.045 [-0.089, -0.002] (ref 0.729)
+  qwen2.5-7b    last8   ref 0.728 pull 0.631 diff -0.097 [-0.141, -0.051] p 0.0004 Holm 0.0040 down 39/50 seeds [-0.098, -0.074, -0.12] | above null (layers [25, 28]): ref +0.218 [+0.158,+0.276] pull +0.119 [+0.061,+0.180] | middle layer diff -0.069 [-0.120, -0.018] (ref 0.729)
+  qwen2.5-7b    last10  ref 0.728 pull 0.625 diff -0.103 [-0.148, -0.058] p 0.0001 Holm 0.0015 down 38/50 seeds [-0.116, -0.121, -0.072] | above null (layers [19, 25, 28]): ref +0.221 [+0.162,+0.278] pull +0.135 [+0.076,+0.193] | middle layer diff -0.085 [-0.137, -0.034] (ref 0.729)
+  Holm-significant (0.05): 12/15; every seed negative: True; all CIs exclude 0: True; all pull above-null lower bounds > 0: True
+  ranges: diff -0.129 to -0.048; above null ref +0.218 to +0.235, pull +0.115 to +0.178; middle-layer diff -0.113 to -0.012
+  control (last 4; Holm over the 6 comparisons):
+    llama-3-8b: control accuracy above null +0.176 [+0.113, +0.238]
+    qwen2.5-7b: control accuracy above null +0.177 [+0.115, +0.239]
+    llama-3-8b    control - ref   -0.058 [-0.095, -0.021] p 0.0041 Holm 0.0234 (accuracies 0.666 vs 0.724; seeds [-0.057, -0.05, -0.068])
+    llama-3-8b    pull - ref      -0.054 [-0.101, -0.007] p 0.0310 Holm 0.0930 (accuracies 0.671 vs 0.724; seeds [-0.076, -0.041, -0.043])
+    llama-3-8b    control - pull  -0.005 [-0.024, +0.015] p 0.6245 Holm 0.6245 (accuracies 0.666 vs 0.671; seeds [0.02, -0.009, -0.025])
+    qwen2.5-7b    control - ref   -0.058 [-0.096, -0.018] p 0.0057 Holm 0.0234 (accuracies 0.661 vs 0.719; seeds [-0.079, -0.045, -0.049])
+    qwen2.5-7b    pull - ref      -0.071 [-0.117, -0.026] p 0.0039 Holm 0.0234 (accuracies 0.648 vs 0.719; seeds [-0.095, -0.045, -0.073])
+    qwen2.5-7b    control - pull  +0.013 [-0.003, +0.031] p 0.1473 Holm 0.2946 (accuracies 0.661 vs 0.648; seeds [0.016, 0.0, 0.024])
+  DoRA qwen2.5-7b last4: -0.061 [-0.100, -0.018] p 0.0063 down 35/50
+
+=== B. WiC (accuracy and AUROC in %, seed-paired pull - reference; Holm over the 15 settings) ===
+  four_shot acc: lower in 12/15 settings; mean change -2.74; Holm-significant 0
+    llama-3-8b    last4   ref  65.8  change -2.16 (SD 0.87; seeds -1.3 -2.2 -3.0)  p 0.050  Holm 0.651
+    llama-3-8b    last8   ref  65.8  change -3.31 (SD 1.03; seeds -3.5 -4.3 -2.2)  p 0.031  Holm 0.434
+    llama-3-8b    last10  ref  65.8  change -2.47 (SD 0.60; seeds -3.2 -2.2 -2.1)  p 0.019  Holm 0.284
+    llama-3.1-8b  last4   ref  62.5  change +0.58 (SD 2.91; seeds -1.9 +3.8 -0.2)  p 0.763  Holm 1.000
+    llama-3.1-8b  last8   ref  62.5  change +0.68 (SD 3.60; seeds -2.5 +4.6 +0.0)  p 0.773  Holm 1.000
+    llama-3.1-8b  last10  ref  62.5  change +1.63 (SD 1.43; seeds +0.3 +3.2 +1.4)  p 0.187  Holm 1.000
+    qwen1.5-7b    last4   ref  67.4  change -1.68 (SD 2.13; seeds +0.5 -1.7 -3.8)  p 0.305  Holm 1.000
+    qwen1.5-7b    last8   ref  67.4  change -2.10 (SD 1.81; seeds -0.3 -2.1 -3.9)  p 0.182  Holm 1.000
+    qwen1.5-7b    last10  ref  67.4  change -2.16 (SD 2.56; seeds +0.6 -4.4 -2.7)  p 0.283  Holm 1.000
+    qwen2-7b      last4   ref  65.4  change -3.00 (SD 1.50; seeds -4.7 -2.2 -2.1)  p 0.075  Holm 0.897
+    qwen2-7b      last8   ref  65.4  change -9.36 (SD 6.24; seeds -16.6 -5.7 -5.8)  p 0.122  Holm 1.000
+    qwen2-7b      last10  ref  65.4  change -9.25 (SD 6.07; seeds -15.3 -3.2 -9.3)  p 0.119  Holm 1.000
+    qwen2.5-7b    last4   ref  67.5  change -2.37 (SD 1.50; seeds -1.6 -1.4 -4.1)  p 0.113  Holm 1.000
+    qwen2.5-7b    last8   ref  67.5  change -3.89 (SD 2.24; seeds -2.8 -6.5 -2.4)  p 0.095  Holm 1.000
+    qwen2.5-7b    last10  ref  67.5  change -2.31 (SD 1.73; seeds -0.9 -4.3 -1.7)  p 0.147  Holm 1.000
+  four_shot auc: lower in 14/15 settings; mean change -2.44; Holm-significant 0
+    llama-3-8b    last4   ref  70.5  change -1.32 (SD 0.77; seeds -1.0 -2.2 -0.8)  p 0.097  Holm 0.776
+    llama-3-8b    last8   ref  70.5  change -1.96 (SD 1.52; seeds -3.4 -2.1 -0.4)  p 0.155  Holm 0.929
+    llama-3-8b    last10  ref  70.5  change -2.15 (SD 0.96; seeds -2.3 -3.0 -1.1)  p 0.060  Holm 0.665
+    llama-3.1-8b  last4   ref  69.7  change +0.09 (SD 1.28; seeds -1.3 +0.5 +1.1)  p 0.917  Holm 1.000
+    llama-3.1-8b  last8   ref  69.7  change -0.68 (SD 0.34; seeds -0.8 -1.0 -0.3)  p 0.073  Holm 0.678
+    llama-3.1-8b  last10  ref  69.7  change -0.39 (SD 0.91; seeds -0.7 -1.1 +0.6)  p 0.537  Holm 1.000
+    qwen1.5-7b    last4   ref  72.4  change -0.42 (SD 0.47; seeds +0.1 -0.5 -0.8)  p 0.265  Holm 0.929
+    qwen1.5-7b    last8   ref  72.4  change -0.65 (SD 0.45; seeds -0.3 -1.2 -0.5)  p 0.131  Holm 0.915
+    qwen1.5-7b    last10  ref  72.4  change -1.12 (SD 0.98; seeds -0.2 -2.1 -1.0)  p 0.187  Holm 0.929
+    qwen2-7b      last4   ref  71.5  change -3.43 (SD 0.72; seeds -4.2 -3.4 -2.7)  p 0.014  Holm 0.215
+    qwen2-7b      last8   ref  71.5  change -9.02 (SD 7.32; seeds -17.3 -6.4 -3.4)  p 0.167  Holm 0.929
+    qwen2-7b      last10  ref  71.5  change -6.74 (SD 1.62; seeds -7.6 -4.9 -7.7)  p 0.019  Holm 0.262
+    qwen2.5-7b    last4   ref  73.7  change -2.36 (SD 1.12; seeds -2.0 -3.6 -1.5)  p 0.068  Holm 0.678
+    qwen2.5-7b    last8   ref  73.7  change -2.60 (SD 0.83; seeds -2.9 -1.7 -3.3)  p 0.032  Holm 0.421
+    qwen2.5-7b    last10  ref  73.7  change -3.82 (SD 1.54; seeds -2.5 -5.5 -3.5)  p 0.050  Holm 0.601
+  zero_shot acc: lower in 11/15 settings; mean change -1.91; Holm-significant 0
+    llama-3-8b    last4   ref  51.2  change -0.95 (SD 1.19; seeds +0.3 -2.1 -1.1)  p 0.303  Holm 1.000
+    llama-3-8b    last8   ref  51.2  change -0.58 (SD 1.16; seeds +0.3 -1.9 -0.2)  p 0.480  Holm 1.000
+    llama-3-8b    last10  ref  51.2  change +0.00 (SD 1.35; seeds +0.2 -1.4 +1.3)  p 1.000  Holm 1.000
+    llama-3.1-8b  last4   ref  50.8  change -0.63 (SD 1.23; seeds +0.0 +0.2 -2.1)  p 0.469  Holm 1.000
+    llama-3.1-8b  last8   ref  50.8  change -0.53 (SD 0.91; seeds +0.0 +0.0 -1.6)  p 0.423  Holm 1.000
+    llama-3.1-8b  last10  ref  50.8  change -0.63 (SD 1.23; seeds +0.0 +0.2 -2.1)  p 0.469  Holm 1.000
+    qwen1.5-7b    last4   ref  67.2  change +1.52 (SD 1.67; seeds +0.0 +1.3 +3.3)  p 0.255  Holm 1.000
+    qwen1.5-7b    last8   ref  67.2  change +0.11 (SD 4.11; seeds -4.6 +1.7 +3.2)  p 0.969  Holm 1.000
+    qwen1.5-7b    last10  ref  67.2  change +0.95 (SD 1.71; seeds -0.5 +0.5 +2.8)  p 0.438  Holm 1.000
+    qwen2-7b      last4   ref  55.0  change -1.31 (SD 7.29; seeds -5.2 -5.8 +7.1)  p 0.784  Holm 1.000
+    qwen2-7b      last8   ref  55.0  change -3.36 (SD 1.61; seeds -5.2 -2.7 -2.2)  p 0.069  Holm 0.961
+    qwen2-7b      last10  ref  55.0  change -3.52 (SD 2.15; seeds -5.2 -1.1 -4.3)  p 0.105  Holm 1.000
+    qwen2.5-7b    last4   ref  64.0  change -3.47 (SD 3.30; seeds -7.1 -0.6 -2.7)  p 0.211  Holm 1.000
+    qwen2.5-7b    last8   ref  64.0  change -4.78 (SD 2.84; seeds -7.7 -2.1 -4.6)  p 0.100  Holm 1.000
+    qwen2.5-7b    last10  ref  64.0  change -11.51 (SD 3.01; seeds -8.0 -13.2 -13.2)  p 0.022  Holm 0.329
+  zero_shot auc: lower in 9/15 settings; mean change -5.28; Holm-significant 1
+    llama-3-8b    last4   ref  62.6  change -1.21 (SD 2.54; seeds +1.6 -1.8 -3.4)  p 0.495  Holm 1.000
+    llama-3-8b    last8   ref  62.6  change -1.65 (SD 1.02; seeds -0.8 -1.4 -2.8)  p 0.108  Holm 0.925
+    llama-3-8b    last10  ref  62.6  change -1.38 (SD 0.83; seeds -0.4 -1.9 -1.8)  p 0.103  Holm 0.925
+    llama-3.1-8b  last4   ref  62.4  change +1.52 (SD 1.66; seeds +2.5 +2.5 -0.4)  p 0.254  Holm 1.000
+    llama-3.1-8b  last8   ref  62.4  change +1.04 (SD 1.75; seeds +1.9 +2.2 -1.0)  p 0.412  Holm 1.000
+    llama-3.1-8b  last10  ref  62.4  change +0.54 (SD 1.53; seeds -0.2 +2.3 -0.5)  p 0.604  Holm 1.000
+    qwen1.5-7b    last4   ref  73.5  change +0.17 (SD 0.71; seeds +1.0 -0.3 -0.2)  p 0.722  Holm 1.000
+    qwen1.5-7b    last8   ref  73.5  change +0.25 (SD 0.60; seeds +0.7 -0.4 +0.4)  p 0.549  Holm 1.000
+    qwen1.5-7b    last10  ref  73.5  change +0.06 (SD 0.87; seeds +0.8 -0.9 +0.3)  p 0.909  Holm 1.000
+    qwen2-7b      last4   ref  72.6  change -14.47 (SD 2.89; seeds -16.1 -16.2 -11.1)  p 0.013  Holm 0.169
+    qwen2-7b      last8   ref  72.6  change -18.89 (SD 1.02; seeds -20.0 -18.7 -18.0)  p 0.001  Holm 0.015
+    qwen2-7b      last10  ref  72.6  change -21.49 (SD 6.53; seeds -26.3 -14.0 -24.2)  p 0.029  Holm 0.354
+    qwen2.5-7b    last4   ref  72.1  change -7.15 (SD 2.76; seeds -10.3 -5.3 -5.8)  p 0.046  Holm 0.510
+    qwen2.5-7b    last8   ref  72.1  change -6.89 (SD 1.19; seeds -8.3 -6.1 -6.3)  p 0.010  Holm 0.136
+    qwen2.5-7b    last10  ref  72.1  change -9.67 (SD 4.84; seeds -8.6 -15.0 -5.4)  p 0.074  Holm 0.745
+  scored item sets: 1 distinct (identical in every run); items per setting: 634
+  control (4-shot accuracy):
+    llama-3-8b    control - ref   -1.89 (seeds -3.3 -0.6 -1.7) p 0.135
+    llama-3-8b    pull - ref      -2.16 (seeds -1.3 -2.2 -3.0) p 0.050
+    llama-3-8b    control - pull  +0.26 (seeds -2.1 +1.6 +1.3) p 0.842
+    qwen2.5-7b    control - ref   -2.42 (seeds -1.1 -3.5 -2.7) p 0.074
+    qwen2.5-7b    pull - ref      -2.37 (seeds -1.6 -1.4 -4.1) p 0.113
+    qwen2.5-7b    control - pull  -0.05 (seeds +0.5 -2.1 +1.4) p 0.964
+
+=== C. GSM8K (official test set; stop-rule accuracy, %; seed-paired pull - reference; Holm over 15) ===
+  llama-3-8b    pretrained 14.3 (continuation 0.0%) | reference 46.1 (SD 5.4; without stop rule 46.1; continuation 0.0 / 0.0 / 0.0%)
+  llama-3.1-8b  pretrained 25.4 (continuation 0.0%) | reference 45.8 (SD 1.3; without stop rule 45.8; continuation 0.0 / 0.0 / 0.0%)
+  qwen1.5-7b    pretrained 28.4 (continuation 4.7%) | reference 48.3 (SD 4.4; without stop rule 47.7; continuation 0.6 / 2.4 / 3.9%)
+  qwen2-7b      pretrained 43.0 (continuation 0.0%) | reference 71.0 (SD 0.7; without stop rule 71.0; continuation 0.0 / 0.0 / 0.0%)
+  qwen2.5-7b    pretrained 81.4 (continuation 87.6%) | reference 74.2 (SD 1.7; without stop rule 54.1; continuation 12.8 / 35.4 / 28.7%)
+    llama-3-8b    last4   change  +3.7 (SD 11.2; seeds +3.4 +15.1 -7.3) p 0.621 Holm 1.000 | continuation 0.0 / 0.0 / 0.0%
+    llama-3-8b    last8   change  +7.3 (SD 6.7; seeds +3.5 +15.0 +3.3) p 0.201 Holm 1.000 | continuation 0.0 / 0.0 / 0.0%
+    llama-3-8b    last10  change  +2.5 (SD 6.2; seeds -0.3 +9.6 -1.7) p 0.553 Holm 1.000 | continuation 0.0 / 0.0 / 0.0%
+    llama-3.1-8b  last4   change  -0.8 (SD 3.6; seeds +2.1 +0.2 -4.9) p 0.728 Holm 1.000 | continuation 0.0 / 0.0 / 0.0%
+    llama-3.1-8b  last8   change  -2.6 (SD 4.3; seeds +1.2 -1.6 -7.3) p 0.414 Holm 1.000 | continuation 0.0 / 0.0 / 0.0%
+    llama-3.1-8b  last10  change  -3.2 (SD 2.8; seeds -0.4 -3.0 -6.1) p 0.194 Holm 1.000 | continuation 0.0 / 0.0 / 0.0%
+    qwen1.5-7b    last4   change  +1.2 (SD 2.2; seeds +2.7 -1.3 +2.2) p 0.441 Holm 1.000 | continuation 0.3 / 0.8 / 2.2%
+    qwen1.5-7b    last8   change  +1.6 (SD 0.6; seeds +1.1 +2.3 +1.5) p 0.039 Holm 0.585 | continuation 1.2 / 0.9 / 0.5%
+    qwen1.5-7b    last10  change  +1.7 (SD 1.5; seeds +0.1 +2.1 +2.9) p 0.181 Holm 1.000 | continuation 0.5 / 0.8 / 0.1%
+    qwen2-7b      last4   change  -0.2 (SD 0.7; seeds -0.9 -0.2 +0.5) p 0.675 Holm 1.000 | continuation 0.0 / 0.0 / 0.0%
+    qwen2-7b      last8   change  -1.0 (SD 0.8; seeds -1.4 -1.5 +0.0) p 0.185 Holm 1.000 | continuation 0.0 / 0.0 / 0.0%
+    qwen2-7b      last10  change  +0.1 (SD 0.9; seeds +0.2 +0.9 -0.9) p 0.899 Holm 1.000 | continuation 0.0 / 0.0 / 0.0%
+    qwen2.5-7b    last4   change  +0.7 (SD 1.9; seeds +2.7 +0.5 -1.1) p 0.592 Holm 1.000 | continuation 18.3 / 45.6 / 4.9%
+    qwen2.5-7b    last8   change  +0.2 (SD 0.9; seeds -0.8 +0.9 +0.5) p 0.739 Holm 1.000 | continuation 24.0 / 19.0 / 31.5%
+    qwen2.5-7b    last10  change  +0.8 (SD 1.9; seeds +3.0 -0.2 -0.5) p 0.547 Holm 1.000 | continuation 30.6 / 37.0 / 0.0%
+  smallest uncorrected p 0.039; Holm-significant 0/15; changes -3.2 to +7.3
+  llama-3-8b last4, seeds 0-9: +0.1 (SD 6.3; 95% CI [-4.4, +4.6]), above reference in 4/10, t p 0.96, Wilcoxon p 0.70
+  control llama-3-8b: baseline 46.1 (SD 5.4; continuation 0.0 / 0.0 / 0.0%); ta_pull 49.8 (SD 6.3; continuation 0.0 / 0.0 / 0.0%); ta_pull_shuf 53.3 (SD 0.8; continuation 0.0 / 0.0 / 0.0%)
+  control qwen2.5-7b: baseline 74.2 (SD 1.7; continuation 12.8 / 35.4 / 28.7%); ta_pull 74.9 (SD 0.8; continuation 18.3 / 45.6 / 4.9%); ta_pull_shuf 74.8 (SD 0.6; continuation 64.1 / 23.9 / 12.2%)
+
+=== D. Benchmarks: change per benchmark (points), pull - reference, over the 15 settings ===
+  arc_c       mean change -1.07  range -2.17 to +1.34  settings > 0 3/15  runs > 0 7/45
+  hellaswag   mean change -1.42  range -2.40 to -0.70  settings > 0 0/15  runs > 0 0/45
+  piqa        mean change -0.72  range -1.30 to -0.17  settings > 0 0/15  runs > 0 3/45
+  siqa        mean change -0.51  range -1.73 to +0.20  settings > 0 2/15  runs > 0 12/45
+  csqa        mean change -0.70  range -2.63 to +0.40  settings > 0 4/15  runs > 0 17/45
+  obqa        mean change -0.82  range -1.67 to +0.27  settings > 0 2/15  runs > 0 11/45
+  mmlu        mean change -0.33  range -1.83 to +0.93  settings > 0 5/15  runs > 0 17/45
+  mmlu_math   mean change -0.34  range -1.19 to +0.50  settings > 0 6/15  runs > 0 14/45
+  strategyqa  mean change +0.12  range -2.40 to +4.90  settings > 0 4/15  runs > 0 21/45
+  tydiqa      mean change +0.56  range -0.98 to +1.75  settings > 0 10/15  runs > 0 29/45
+  theoremqa   mean change +0.44  range -0.54 to +2.86  settings > 0 10/15  runs > 0 26/45
+  mean11      mean change -0.44  range -1.44 to +0.41  settings > 0 2/15  runs > 0 11/45
+  mean10      mean change -0.52  range -1.56 to +0.19  settings > 0 2/15  runs > 0 12/45
+
+=== E. Summary per model x setting (seed-paired pull - reference) ===
+  model          setting  d_other_pc3  d_probe  d_WiC4shot  d_GSM8K  d_mean11
+  llama-3-8b     last4   -0.0388     -0.054    -2.16      +3.7    -0.30
+  llama-3-8b     last8   -0.0387     -0.063    -3.31      +7.3    -0.17
+  llama-3-8b     last10  -0.0337     -0.063    -2.47      +2.5    -0.43
+  llama-3.1-8b   last4   -0.0333     -0.049    +0.58      -0.8    -0.75
+  llama-3.1-8b   last8   -0.0311     -0.048    +0.68      -2.6    -0.61
+  llama-3.1-8b   last10  -0.0319     -0.065    +1.63      -3.2    -0.65
+  qwen1.5-7b     last4   -0.0616     -0.129    -1.68      +1.2    -0.45
+  qwen1.5-7b     last8   -0.0595     -0.120    -2.10      +1.6    -0.28
+  qwen1.5-7b     last10  -0.0602     -0.124    -2.16      +1.7    -0.46
+  qwen2-7b       last4   -0.0670     -0.101    -3.00      -0.2    -0.66
+  qwen2-7b       last8   -0.0578     -0.102    -9.36      -1.0    -1.44
+  qwen2-7b       last10  -0.0626     -0.083    -9.25      +0.1    -0.71
+  qwen2.5-7b     last4   -0.0589     -0.071    -2.37      +0.7    +0.41
+  qwen2.5-7b     last8   -0.0654     -0.097    -3.89      +0.2    -0.33
+  qwen2.5-7b     last10  -0.0655     -0.103    -2.31      +0.8    +0.28
+
+missing files: 0 []

@@ -1,0 +1,45 @@
+family,aggregate,model,variant_a,variant_b,mean_diff,ci_lo,ci_hi,p,p_holm,seed_diffs...
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,llama-3-8b,ta_pull,baseline,-0.302,-0.487,-0.117,0.0196,0.2748,-0.264,-0.388,-0.254
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,llama-3-8b,ta_pull_last8,baseline,-0.165,-0.979,0.649,0.4749,1.0000,-0.475,-0.198,0.178
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,llama-3-8b,ta_pull_last10,baseline,-0.431,-1.744,0.883,0.2937,1.0000,-0.638,-0.825,0.170
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,llama-3.1-8b,ta_pull,baseline,-0.748,-4.528,3.032,0.4843,1.0000,-1.218,-1.979,0.953
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,llama-3.1-8b,ta_pull_last8,baseline,-0.606,-2.249,1.036,0.2530,1.0000,-0.666,-1.236,0.082
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,llama-3.1-8b,ta_pull_last10,baseline,-0.648,-1.398,0.102,0.0653,0.8495,-0.534,-0.990,-0.420
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,qwen1.5-7b,ta_pull,baseline,-0.450,-1.002,0.101,0.0722,0.8669,-0.649,-0.211,-0.492
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,qwen1.5-7b,ta_pull_last8,baseline,-0.277,-0.963,0.409,0.2240,1.0000,-0.360,0.030,-0.503
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,qwen1.5-7b,ta_pull_last10,baseline,-0.456,-1.750,0.838,0.2687,1.0000,-0.930,0.101,-0.539
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,qwen2-7b,ta_pull,baseline,-0.662,-2.220,0.896,0.2091,1.0000,-0.713,-0.011,-1.262
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,qwen2-7b,ta_pull_last8,baseline,-1.438,-3.694,0.818,0.1113,1.0000,-2.358,-0.542,-1.414
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,qwen2-7b,ta_pull_last10,baseline,-0.714,-0.795,-0.633,0.0007,0.0104,-0.704,-0.751,-0.688
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,qwen2.5-7b,ta_pull,baseline,0.411,-2.614,3.436,0.6181,1.0000,1.659,-0.774,0.347
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,qwen2.5-7b,ta_pull_last8,baseline,-0.333,-3.470,2.804,0.6925,1.0000,0.980,-1.538,-0.441
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean11,qwen2.5-7b,ta_pull_last10,baseline,0.279,-2.024,2.581,0.6544,1.0000,0.917,-0.784,0.704
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,llama-3-8b,ta_pull,baseline,-0.410,-0.766,-0.053,0.0386,0.5411,-0.487,-0.498,-0.244
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,llama-3-8b,ta_pull_last8,baseline,-0.265,-1.328,0.797,0.3955,1.0000,-0.755,-0.075,0.035
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,llama-3-8b,ta_pull_last10,baseline,-0.498,-1.787,0.791,0.2386,1.0000,-0.738,-0.854,0.098
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,llama-3.1-8b,ta_pull,baseline,-0.876,-4.885,3.133,0.4462,1.0000,-1.358,-2.194,0.924
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,llama-3.1-8b,ta_pull_last8,baseline,-0.691,-2.627,1.245,0.2645,1.0000,-0.732,-1.449,0.108
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,llama-3.1-8b,ta_pull_last10,baseline,-0.719,-1.562,0.124,0.0670,0.8705,-0.569,-1.107,-0.480
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,qwen1.5-7b,ta_pull,baseline,-0.478,-1.098,0.143,0.0804,0.9652,-0.731,-0.232,-0.469
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,qwen1.5-7b,ta_pull_last8,baseline,-0.269,-1.006,0.467,0.2562,1.0000,-0.395,0.069,-0.482
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,qwen1.5-7b,ta_pull_last10,baseline,-0.448,-1.969,1.073,0.3326,1.0000,-1.059,0.165,-0.450
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,qwen2-7b,ta_pull,baseline,-0.722,-2.677,1.233,0.2529,1.0000,-0.749,0.078,-1.495
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,qwen2-7b,ta_pull_last8,baseline,-1.564,-3.814,0.687,0.0960,1.0000,-2.522,-0.721,-1.448
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,qwen2-7b,ta_pull_last10,baseline,-0.857,-1.027,-0.688,0.0021,0.0315,-0.811,-0.826,-0.935
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,qwen2.5-7b,ta_pull,baseline,0.166,-3.292,3.624,0.8558,1.0000,1.574,-1.209,0.132
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,qwen2.5-7b,ta_pull_last8,baseline,-0.414,-3.992,3.164,0.6678,1.0000,1.060,-1.817,-0.485
+"A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)",mean10,qwen2.5-7b,ta_pull_last10,baseline,0.187,-2.422,2.797,0.7867,1.0000,0.973,-1.006,0.595
+"B. Control (shuffled labels, last 4) - reference / pull (seeds 0-2, paired t)",mean11,llama-3-8b,ta_pull_shuf,baseline,-0.684,-1.674,0.305,0.0968,,-0.793,-1.017,-0.243
+"B. Control (shuffled labels, last 4) - reference / pull (seeds 0-2, paired t)",mean11,llama-3-8b,ta_pull,baseline,-0.302,-0.487,-0.117,0.0196,,-0.264,-0.388,-0.254
+"B. Control (shuffled labels, last 4) - reference / pull (seeds 0-2, paired t)",mean11,llama-3-8b,ta_pull_shuf,ta_pull,-0.382,-1.238,0.474,0.1945,,-0.529,-0.630,0.011
+"B. Control (shuffled labels, last 4) - reference / pull (seeds 0-2, paired t)",mean11,qwen2.5-7b,ta_pull_shuf,baseline,0.216,-1.705,2.136,0.6768,,1.012,-0.532,0.167
+"B. Control (shuffled labels, last 4) - reference / pull (seeds 0-2, paired t)",mean11,qwen2.5-7b,ta_pull,baseline,0.411,-2.614,3.436,0.6181,,1.659,-0.774,0.347
+"B. Control (shuffled labels, last 4) - reference / pull (seeds 0-2, paired t)",mean11,qwen2.5-7b,ta_pull_shuf,ta_pull,-0.195,-1.300,0.909,0.5264,,-0.647,0.242,-0.181
+"B. Control (shuffled labels, last 4) - reference / pull (seeds 0-2, paired t)",mean10,llama-3-8b,ta_pull_shuf,baseline,-0.765,-1.890,0.361,0.0998,,-0.943,-1.101,-0.249
+"B. Control (shuffled labels, last 4) - reference / pull (seeds 0-2, paired t)",mean10,llama-3-8b,ta_pull,baseline,-0.410,-0.766,-0.053,0.0386,,-0.487,-0.498,-0.244
+"B. Control (shuffled labels, last 4) - reference / pull (seeds 0-2, paired t)",mean10,llama-3-8b,ta_pull_shuf,ta_pull,-0.355,-1.129,0.419,0.1870,,-0.456,-0.603,-0.006
+"B. Control (shuffled labels, last 4) - reference / pull (seeds 0-2, paired t)",mean10,qwen2.5-7b,ta_pull_shuf,baseline,0.243,-2.402,2.888,0.7306,,1.382,-0.728,0.076
+"B. Control (shuffled labels, last 4) - reference / pull (seeds 0-2, paired t)",mean10,qwen2.5-7b,ta_pull,baseline,0.166,-3.292,3.624,0.8558,,1.574,-1.209,0.132
+"B. Control (shuffled labels, last 4) - reference / pull (seeds 0-2, paired t)",mean10,qwen2.5-7b,ta_pull_shuf,ta_pull,0.077,-0.807,0.962,0.7424,,-0.193,0.481,-0.056
+"D. DoRA, Qwen2.5-7B last 4 (optional runs present)",mean11,qwen2.5-7b,dora_ta_pull,dora_baseline,-0.153,-1.078,0.772,0.5513,,0.139,-0.025,-0.572
+"D. DoRA, Qwen2.5-7B last 4 (optional runs present)",mean10,qwen2.5-7b,dora_ta_pull,dora_baseline,-0.329,-1.389,0.731,0.3135,,0.010,-0.188,-0.808

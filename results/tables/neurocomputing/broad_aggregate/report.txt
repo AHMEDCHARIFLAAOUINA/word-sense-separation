@@ -1,0 +1,62 @@
+Inputs: <repository root>/results/analysis/_finetune/broad_eval  (accuracy = mean of 'correct'; no re-scoring)
+Items per benchmark (identical in every run): arc_c 1172, hellaswag 1000, piqa 1000, siqa 1000, csqa 1000, obqa 500, mmlu 1000, mmlu_math 1064, strategyqa 1000, tydiqa 440, theoremqa 559
+Runs read: 72 (66 required, 6 optional)
+
+A. Pull - reference (5 models x 3 layer settings, seeds 0-2, paired t)
+  mean11 (11 benchmarks); Holm over 15
+    llama-3-8b    last 4 - ref            -0.30 [ -0.49,  -0.12]  seeds -0.26 -0.39 -0.25  p 0.020  Holm 0.275
+    llama-3-8b    last 8 - ref            -0.17 [ -0.98,  +0.65]  seeds -0.47 -0.20 +0.18  p 0.475  Holm 1.000
+    llama-3-8b    last 10 - ref           -0.43 [ -1.74,  +0.88]  seeds -0.64 -0.82 +0.17  p 0.294  Holm 1.000
+    llama-3.1-8b  last 4 - ref            -0.75 [ -4.53,  +3.03]  seeds -1.22 -1.98 +0.95  p 0.484  Holm 1.000
+    llama-3.1-8b  last 8 - ref            -0.61 [ -2.25,  +1.04]  seeds -0.67 -1.24 +0.08  p 0.253  Holm 1.000
+    llama-3.1-8b  last 10 - ref           -0.65 [ -1.40,  +0.10]  seeds -0.53 -0.99 -0.42  p 0.065  Holm 0.850
+    qwen1.5-7b    last 4 - ref            -0.45 [ -1.00,  +0.10]  seeds -0.65 -0.21 -0.49  p 0.072  Holm 0.867
+    qwen1.5-7b    last 8 - ref            -0.28 [ -0.96,  +0.41]  seeds -0.36 +0.03 -0.50  p 0.224  Holm 1.000
+    qwen1.5-7b    last 10 - ref           -0.46 [ -1.75,  +0.84]  seeds -0.93 +0.10 -0.54  p 0.269  Holm 1.000
+    qwen2-7b      last 4 - ref            -0.66 [ -2.22,  +0.90]  seeds -0.71 -0.01 -1.26  p 0.209  Holm 1.000
+    qwen2-7b      last 8 - ref            -1.44 [ -3.69,  +0.82]  seeds -2.36 -0.54 -1.41  p 0.111  Holm 1.000
+    qwen2-7b      last 10 - ref           -0.71 [ -0.80,  -0.63]  seeds -0.70 -0.75 -0.69  p 0.001  Holm 0.010
+    qwen2.5-7b    last 4 - ref            +0.41 [ -2.61,  +3.44]  seeds +1.66 -0.77 +0.35  p 0.618  Holm 1.000
+    qwen2.5-7b    last 8 - ref            -0.33 [ -3.47,  +2.80]  seeds +0.98 -1.54 -0.44  p 0.693  Holm 1.000
+    qwen2.5-7b    last 10 - ref           +0.28 [ -2.02,  +2.58]  seeds +0.92 -0.78 +0.70  p 0.654  Holm 1.000
+  mean10 (10 benchmarks, no TheoremQA); Holm over 15
+    llama-3-8b    last 4 - ref            -0.41 [ -0.77,  -0.05]  seeds -0.49 -0.50 -0.24  p 0.039  Holm 0.541
+    llama-3-8b    last 8 - ref            -0.27 [ -1.33,  +0.80]  seeds -0.75 -0.07 +0.03  p 0.395  Holm 1.000
+    llama-3-8b    last 10 - ref           -0.50 [ -1.79,  +0.79]  seeds -0.74 -0.85 +0.10  p 0.239  Holm 1.000
+    llama-3.1-8b  last 4 - ref            -0.88 [ -4.89,  +3.13]  seeds -1.36 -2.19 +0.92  p 0.446  Holm 1.000
+    llama-3.1-8b  last 8 - ref            -0.69 [ -2.63,  +1.25]  seeds -0.73 -1.45 +0.11  p 0.264  Holm 1.000
+    llama-3.1-8b  last 10 - ref           -0.72 [ -1.56,  +0.12]  seeds -0.57 -1.11 -0.48  p 0.067  Holm 0.871
+    qwen1.5-7b    last 4 - ref            -0.48 [ -1.10,  +0.14]  seeds -0.73 -0.23 -0.47  p 0.080  Holm 0.965
+    qwen1.5-7b    last 8 - ref            -0.27 [ -1.01,  +0.47]  seeds -0.40 +0.07 -0.48  p 0.256  Holm 1.000
+    qwen1.5-7b    last 10 - ref           -0.45 [ -1.97,  +1.07]  seeds -1.06 +0.17 -0.45  p 0.333  Holm 1.000
+    qwen2-7b      last 4 - ref            -0.72 [ -2.68,  +1.23]  seeds -0.75 +0.08 -1.50  p 0.253  Holm 1.000
+    qwen2-7b      last 8 - ref            -1.56 [ -3.81,  +0.69]  seeds -2.52 -0.72 -1.45  p 0.096  Holm 1.000
+    qwen2-7b      last 10 - ref           -0.86 [ -1.03,  -0.69]  seeds -0.81 -0.83 -0.94  p 0.002  Holm 0.032
+    qwen2.5-7b    last 4 - ref            +0.17 [ -3.29,  +3.62]  seeds +1.57 -1.21 +0.13  p 0.856  Holm 1.000
+    qwen2.5-7b    last 8 - ref            -0.41 [ -3.99,  +3.16]  seeds +1.06 -1.82 -0.49  p 0.668  Holm 1.000
+    qwen2.5-7b    last 10 - ref           +0.19 [ -2.42,  +2.80]  seeds +0.97 -1.01 +0.60  p 0.787  Holm 1.000
+
+B. Control (shuffled labels, last 4) - reference / pull (seeds 0-2, paired t)
+  mean11 (11 benchmarks)
+    llama-3-8b    control - ref           -0.68 [ -1.67,  +0.31]  seeds -0.79 -1.02 -0.24  p 0.097
+    llama-3-8b    pull - ref              -0.30 [ -0.49,  -0.12]  seeds -0.26 -0.39 -0.25  p 0.020
+    llama-3-8b    control - pull          -0.38 [ -1.24,  +0.47]  seeds -0.53 -0.63 +0.01  p 0.195
+    qwen2.5-7b    control - ref           +0.22 [ -1.71,  +2.14]  seeds +1.01 -0.53 +0.17  p 0.677
+    qwen2.5-7b    pull - ref              +0.41 [ -2.61,  +3.44]  seeds +1.66 -0.77 +0.35  p 0.618
+    qwen2.5-7b    control - pull          -0.20 [ -1.30,  +0.91]  seeds -0.65 +0.24 -0.18  p 0.526
+  mean10 (10 benchmarks, no TheoremQA)
+    llama-3-8b    control - ref           -0.76 [ -1.89,  +0.36]  seeds -0.94 -1.10 -0.25  p 0.100
+    llama-3-8b    pull - ref              -0.41 [ -0.77,  -0.05]  seeds -0.49 -0.50 -0.24  p 0.039
+    llama-3-8b    control - pull          -0.36 [ -1.13,  +0.42]  seeds -0.46 -0.60 -0.01  p 0.187
+    qwen2.5-7b    control - ref           +0.24 [ -2.40,  +2.89]  seeds +1.38 -0.73 +0.08  p 0.731
+    qwen2.5-7b    pull - ref              +0.17 [ -3.29,  +3.62]  seeds +1.57 -1.21 +0.13  p 0.856
+    qwen2.5-7b    control - pull          +0.08 [ -0.81,  +0.96]  seeds -0.19 +0.48 -0.06  p 0.742
+
+D. DoRA, Qwen2.5-7B last 4 (optional runs present)
+  mean11 (11 benchmarks)
+    qwen2.5-7b    DoRA pull - DoRA ref    -0.15 [ -1.08,  +0.77]  seeds +0.14 -0.02 -0.57  p 0.551
+  mean10 (10 benchmarks, no TheoremQA)
+    qwen2.5-7b    DoRA pull - DoRA ref    -0.33 [ -1.39,  +0.73]  seeds +0.01 -0.19 -0.81  p 0.314
+
+Agreement (family A): same sign in 15/15 settings; Holm p<0.05 with 11: ['qwen2-7b ta_pull_last10']; with 10: ['qwen2-7b ta_pull_last10']
+Mean change over the 15 settings: 11-mean -0.44, 10-mean -0.52

@@ -1,0 +1,138 @@
+Input: <repository root>/results/analysis/_finetune/collapse_validate
+Missing runs: 0 []
+
+=== regularised layers of the setting: seed means, reference -> pull (pretrained in brackets) ===
+-- last4
+  llama-3-8b    same_word 0.5442->0.9999 [0.5400]; cross_word 0.3490->0.9999 [0.3584]; other_tok 0.3161->0.9999 [0.3319]; norm 67->176 [66]; sep_raw 0.0664->3.08e-06 [0.0638]; sep_pc3 0.0940->0.0552 [0.0930]; sep_pc3_oos 0.0938->0.0555 [0.0926]; sep_word 0.1623->0.0723 [0.1553]; q_pc3 0.7720->0.0076 [0.7655]
+  llama-3.1-8b  same_word 0.5500->0.9999 [0.5470]; cross_word 0.3564->0.9999 [0.3651]; other_tok 0.3282->0.9998 [0.3427]; norm 73->169 [72]; sep_raw 0.0661->5.04e-06 [0.0637]; sep_pc3 0.0944->0.0611 [0.0942]; sep_pc3_oos 0.0944->0.0617 [0.0938]; sep_word 0.1634->0.0810 [0.1579]; q_pc3 0.7675->0.0090 [0.7600]
+  qwen1.5-7b    same_word 0.6040->0.9999 [0.6178]; cross_word 0.4640->0.9999 [0.4784]; other_tok 0.4340->0.9998 [0.4504]; norm 259->407 [262]; sep_raw 0.0544->2.25e-06 [0.0542]; sep_pc3 0.0867->0.0251 [0.0886]; sep_pc3_oos 0.0865->0.0257 [0.0884]; sep_word 0.1492->0.0334 [0.1547]; q_pc3 0.6743->0.0093 [0.6638]
+  qwen2-7b      same_word 0.6216->0.9998 [0.6353]; cross_word 0.4550->0.9995 [0.4692]; other_tok 0.4300->0.9994 [0.4453]; norm 293->402 [295]; sep_raw 0.0546->1.01e-05 [0.0539]; sep_pc3 0.0906->0.0236 [0.0919]; sep_pc3_oos 0.0909->0.0239 [0.0923]; sep_word 0.1620->0.0628 [0.1661]; q_pc3 0.6905->0.0199 [0.6823]
+  qwen2.5-7b    same_word 0.6768->0.9996 [0.6944]; cross_word 0.5383->0.9987 [0.5574]; other_tok 0.5141->0.9986 [0.5339]; norm 380->455 [385]; sep_raw 0.0428->2.94e-05 [0.0420]; sep_pc3 0.0913->0.0324 [0.0933]; sep_pc3_oos 0.0911->0.0326 [0.0930]; sep_word 0.1548->0.0844 [0.1597]; q_pc3 0.6347->0.0308 [0.6229]
+-- last8
+  llama-3-8b    same_word 0.5506->0.9999 [0.5483]; cross_word 0.3309->0.9999 [0.3484]; other_tok 0.3111->0.9998 [0.3333]; norm 47->161 [46]; sep_raw 0.0651->3.73e-06 [0.0626]; sep_pc3 0.0913->0.0526 [0.0911]; sep_pc3_oos 0.0911->0.0530 [0.0908]; sep_word 0.1622->0.0671 [0.1566]; q_pc3 0.7907->0.0086 [0.7796]
+  llama-3.1-8b  same_word 0.5597->0.9999 [0.5599]; cross_word 0.3432->0.9999 [0.3604]; other_tok 0.3272->0.9998 [0.3486]; norm 54->170 [53]; sep_raw 0.0645->4.98e-06 [0.0622]; sep_pc3 0.0918->0.0607 [0.0922]; sep_pc3_oos 0.0917->0.0612 [0.0920]; sep_word 0.1637->0.0765 [0.1595]; q_pc3 0.7834->0.0093 [0.7716]
+  qwen1.5-7b    same_word 0.5913->0.9999 [0.6051]; cross_word 0.4294->0.9998 [0.4432]; other_tok 0.4152->0.9997 [0.4295]; norm 209->303 [212]; sep_raw 0.0540->3.35e-06 [0.0539]; sep_pc3 0.0863->0.0268 [0.0881]; sep_pc3_oos 0.0861->0.0273 [0.0880]; sep_word 0.1467->0.0385 [0.1522]; q_pc3 0.7147->0.0110 [0.7060]
+  qwen2-7b      same_word 0.6095->0.9997 [0.6216]; cross_word 0.4019->0.9992 [0.4132]; other_tok 0.3974->0.9987 [0.4096]; norm 219->514 [222]; sep_raw 0.0557->1.82e-05 [0.0555]; sep_pc3 0.0875->0.0296 [0.0888]; sep_pc3_oos 0.0878->0.0304 [0.0890]; sep_word 0.1591->0.0711 [0.1633]; q_pc3 0.7401->0.0231 [0.7338]
+  qwen2.5-7b    same_word 0.6471->0.9997 [0.6636]; cross_word 0.4612->0.9991 [0.4777]; other_tok 0.4586->0.9990 [0.4754]; norm 283->472 [287]; sep_raw 0.0486->1.67e-05 [0.0480]; sep_pc3 0.0885->0.0231 [0.0901]; sep_pc3_oos 0.0885->0.0233 [0.0900]; sep_word 0.1559->0.0689 [0.1609]; q_pc3 0.7016->0.0273 [0.6917]
+-- last10
+  llama-3-8b    same_word 0.5462->0.9999 [0.5450]; cross_word 0.3082->0.9998 [0.3304]; other_tok 0.2934->0.9998 [0.3198]; norm 41->120 [41]; sep_raw 0.0660->3.15e-06 [0.0634]; sep_pc3 0.0904->0.0568 [0.0906]; sep_pc3_oos 0.0902->0.0568 [0.0904]; sep_word 0.1631->0.0592 [0.1577]; q_pc3 0.8060->0.0083 [0.7924]
+  llama-3.1-8b  same_word 0.5565->0.9999 [0.5583]; cross_word 0.3219->0.9999 [0.3444]; other_tok 0.3107->0.9998 [0.3371]; norm 49->138 [48]; sep_raw 0.0653->5.90e-06 [0.0629]; sep_pc3 0.0910->0.0591 [0.0916]; sep_pc3_oos 0.0909->0.0594 [0.0915]; sep_word 0.1648->0.0733 [0.1607]; q_pc3 0.7979->0.0096 [0.7836]
+  qwen1.5-7b    same_word 0.5828->0.9999 [0.5966]; cross_word 0.4042->0.9998 [0.4178]; other_tok 0.3958->0.9996 [0.4095]; norm 188->271 [191]; sep_raw 0.0549->4.09e-06 [0.0549]; sep_pc3 0.0856->0.0254 [0.0873]; sep_pc3_oos 0.0854->0.0259 [0.0872]; sep_word 0.1462->0.0399 [0.1516]; q_pc3 0.7344->0.0119 [0.7261]
+  qwen2-7b      same_word 0.6059->0.9998 [0.6181]; cross_word 0.3914->0.9994 [0.4027]; other_tok 0.3877->0.9992 [0.3998]; norm 191->291 [194]; sep_raw 0.0560->1.47e-05 [0.0558]; sep_pc3 0.0875->0.0249 [0.0888]; sep_pc3_oos 0.0877->0.0252 [0.0890]; sep_word 0.1575->0.0830 [0.1618]; q_pc3 0.7495->0.0237 [0.7431]
+  qwen2.5-7b    same_word 0.6391->0.9997 [0.6562]; cross_word 0.4429->0.9992 [0.4601]; other_tok 0.4419->0.9991 [0.4589]; norm 246->541 [250]; sep_raw 0.0501->1.60e-05 [0.0495]; sep_pc3 0.0886->0.0231 [0.0903]; sep_pc3_oos 0.0885->0.0234 [0.0902]; sep_word 0.1554->0.0735 [0.1606]; q_pc3 0.7161->0.0259 [0.7058]
+
+=== middle layer (L//2): seed means, reference -> pull (pretrained in brackets) ===
+-- last4
+  llama-3-8b    same_word 0.5081->0.9483 [0.4840]; cross_word 0.2166->0.9026 [0.2027]; other_tok 0.2135->0.8813 [0.1989]; norm 8.7633->6.9210 [8.5364]; sep_raw 0.0615->0.0074 [0.0628]; sep_pc3 0.0782->0.0779 [0.0785]; sep_pc3_oos 0.0786->0.0778 [0.0788]; sep_word 0.1378->0.1465 [0.1344]; q_pc3 0.8655->0.2891 [0.8736]
+  llama-3.1-8b  same_word 0.5359->0.9393 [0.5096]; cross_word 0.2548->0.8993 [0.2350]; other_tok 0.2510->0.8832 [0.2321]; norm 12->8.8902 [11]; sep_raw 0.0592->0.0080 [0.0614]; sep_pc3 0.0792->0.0823 [0.0802]; sep_pc3_oos 0.0795->0.0821 [0.0805]; sep_word 0.1411->0.1371 [0.1383]; q_pc3 0.8436->0.2967 [0.8561]
+  qwen1.5-7b    same_word 0.5034->0.9960 [0.5210]; cross_word 0.2948->0.9933 [0.3124]; other_tok 0.2987->0.9866 [0.3137]; norm 33->50 [33]; sep_raw 0.0530->1.55e-04 [0.0524]; sep_pc3 0.0750->0.0318 [0.0762]; sep_pc3_oos 0.0751->0.0319 [0.0763]; sep_word 0.1156->0.0503 [0.1184]; q_pc3 0.8258->0.0722 [0.8151]
+  qwen2-7b      same_word 0.5625->0.9917 [0.5786]; cross_word 0.2849->0.9762 [0.3007]; other_tok 0.2970->0.9707 [0.3129]; norm 56->61 [57]; sep_raw 0.0595->6.44e-04 [0.0591]; sep_pc3 0.0836->0.0307 [0.0849]; sep_pc3_oos 0.0834->0.0310 [0.0847]; sep_word 0.1480->0.0939 [0.1522]; q_pc3 0.8303->0.1439 [0.8209]
+  qwen2.5-7b    same_word 0.5768->0.9762 [0.5967]; cross_word 0.2923->0.9196 [0.3122]; other_tok 0.3094->0.9104 [0.3285]; norm 70->66 [72]; sep_raw 0.0596->0.0030 [0.0585]; sep_pc3 0.0848->0.0394 [0.0856]; sep_pc3_oos 0.0845->0.0395 [0.0855]; sep_word 0.1534->0.1339 [0.1574]; q_pc3 0.8238->0.2697 [0.8122]
+-- last8
+  llama-3-8b    same_word 0.5081->0.9471 [0.4840]; cross_word 0.2166->0.9026 [0.2027]; other_tok 0.2135->0.8819 [0.1989]; norm 8.7633->6.8467 [8.5364]; sep_raw 0.0615->0.0071 [0.0628]; sep_pc3 0.0782->0.0781 [0.0785]; sep_pc3_oos 0.0786->0.0778 [0.0788]; sep_word 0.1378->0.1381 [0.1344]; q_pc3 0.8655->0.2876 [0.8736]
+  llama-3.1-8b  same_word 0.5359->0.9463 [0.5096]; cross_word 0.2548->0.9062 [0.2350]; other_tok 0.2510->0.8855 [0.2321]; norm 12->8.2145 [11]; sep_raw 0.0592->0.0073 [0.0614]; sep_pc3 0.0792->0.0781 [0.0802]; sep_pc3_oos 0.0795->0.0785 [0.0805]; sep_word 0.1411->0.1416 [0.1383]; q_pc3 0.8436->0.2858 [0.8561]
+  qwen1.5-7b    same_word 0.5034->0.9979 [0.5210]; cross_word 0.2948->0.9962 [0.3124]; other_tok 0.2987->0.9910 [0.3137]; norm 33->54 [33]; sep_raw 0.0530->9.13e-05 [0.0524]; sep_pc3 0.0750->0.0306 [0.0762]; sep_pc3_oos 0.0751->0.0309 [0.0763]; sep_word 0.1156->0.0533 [0.1184]; q_pc3 0.8258->0.0555 [0.8151]
+  qwen2-7b      same_word 0.5625->0.9985 [0.5786]; cross_word 0.2849->0.9950 [0.3007]; other_tok 0.2970->0.9936 [0.3129]; norm 56->422 [57]; sep_raw 0.0595->1.24e-04 [0.0591]; sep_pc3 0.0836->0.0325 [0.0849]; sep_pc3_oos 0.0834->0.0332 [0.0847]; sep_word 0.1480->0.0901 [0.1522]; q_pc3 0.8303->0.0600 [0.8209]
+  qwen2.5-7b    same_word 0.5768->0.9878 [0.5967]; cross_word 0.2923->0.9584 [0.3122]; other_tok 0.3094->0.9529 [0.3285]; norm 70->72 [72]; sep_raw 0.0596->0.0011 [0.0585]; sep_pc3 0.0848->0.0290 [0.0856]; sep_pc3_oos 0.0845->0.0292 [0.0855]; sep_word 0.1534->0.0962 [0.1574]; q_pc3 0.8238->0.1876 [0.8122]
+-- last10
+  llama-3-8b    same_word 0.5081->0.9701 [0.4840]; cross_word 0.2166->0.9374 [0.2027]; other_tok 0.2135->0.9066 [0.1989]; norm 8.7633->5.6475 [8.5364]; sep_raw 0.0615->0.0041 [0.0628]; sep_pc3 0.0782->0.0698 [0.0785]; sep_pc3_oos 0.0786->0.0695 [0.0788]; sep_word 0.1378->0.1400 [0.1344]; q_pc3 0.8655->0.2357 [0.8736]
+  llama-3.1-8b  same_word 0.5359->0.9652 [0.5096]; cross_word 0.2548->0.9371 [0.2350]; other_tok 0.2510->0.9169 [0.2321]; norm 12->7.8951 [11]; sep_raw 0.0592->0.0046 [0.0614]; sep_pc3 0.0792->0.0756 [0.0802]; sep_pc3_oos 0.0795->0.0759 [0.0805]; sep_word 0.1411->0.1374 [0.1383]; q_pc3 0.8436->0.2352 [0.8561]
+  qwen1.5-7b    same_word 0.5034->0.9983 [0.5210]; cross_word 0.2948->0.9968 [0.3124]; other_tok 0.2987->0.9923 [0.3137]; norm 33->56 [33]; sep_raw 0.0530->7.59e-05 [0.0524]; sep_pc3 0.0750->0.0285 [0.0762]; sep_pc3_oos 0.0751->0.0288 [0.0763]; sep_word 0.1156->0.0528 [0.1184]; q_pc3 0.8258->0.0503 [0.8151]
+  qwen2-7b      same_word 0.5625->0.9993 [0.5786]; cross_word 0.2849->0.9977 [0.3007]; other_tok 0.2970->0.9971 [0.3129]; norm 56->148 [57]; sep_raw 0.0595->5.62e-05 [0.0591]; sep_pc3 0.0836->0.0267 [0.0849]; sep_pc3_oos 0.0834->0.0269 [0.0847]; sep_word 0.1480->0.0918 [0.1522]; q_pc3 0.8303->0.0449 [0.8209]
+  qwen2.5-7b    same_word 0.5768->0.9965 [0.5967]; cross_word 0.2923->0.9869 [0.3122]; other_tok 0.3094->0.9846 [0.3285]; norm 70->206 [72]; sep_raw 0.0596->2.77e-04 [0.0585]; sep_pc3 0.0848->0.0237 [0.0856]; sep_pc3_oos 0.0845->0.0234 [0.0855]; sep_word 0.1534->0.1046 [0.1574]; q_pc3 0.8238->0.1002 [0.8122]
+
+=== Ranges over the 5 models (seed means), last4 / last8 / last10 ===
+  last4  same_word   ref 0.5442-0.6768  pull 0.9996-0.9999   | middle ref 0.5034-0.5768  pull 0.9393-0.9960
+  last4  cross_word  ref 0.3490-0.5383  pull 0.9987-0.9999   | middle ref 0.2166-0.2948  pull 0.8993-0.9933
+  last4  other_tok   ref 0.3161-0.5141  pull 0.9986-0.9999   | middle ref 0.2135-0.3094  pull 0.8813-0.9866
+  last4  norm        ref 67-380  pull 169-455   | middle ref 8.7633-70  pull 6.9210-66
+  last4  sep_raw     ref 0.0428-0.0664  pull 2.25e-06-2.94e-05   | middle ref 0.0530-0.0615  pull 1.55e-04-0.0080
+  last4  sep_pc3     ref 0.0867-0.0944  pull 0.0236-0.0611   | middle ref 0.0750-0.0848  pull 0.0307-0.0823
+  last4  sep_pc3_oos ref 0.0865-0.0944  pull 0.0239-0.0617   | middle ref 0.0751-0.0845  pull 0.0310-0.0821
+  last4  sep_word    ref 0.1492-0.1634  pull 0.0334-0.0844   | middle ref 0.1156-0.1534  pull 0.0503-0.1465
+  last4  q_pc3       ref 0.6347-0.7720  pull 0.0076-0.0308   | middle ref 0.8238-0.8655  pull 0.0722-0.2967
+  last8  same_word   ref 0.5506-0.6471  pull 0.9997-0.9999   | middle ref 0.5034-0.5768  pull 0.9463-0.9985
+  last8  cross_word  ref 0.3309-0.4612  pull 0.9991-0.9999   | middle ref 0.2166-0.2948  pull 0.9026-0.9962
+  last8  other_tok   ref 0.3111-0.4586  pull 0.9987-0.9998   | middle ref 0.2135-0.3094  pull 0.8819-0.9936
+  last8  norm        ref 47-283  pull 161-514   | middle ref 8.7633-70  pull 6.8467-422
+  last8  sep_raw     ref 0.0486-0.0651  pull 3.35e-06-1.82e-05   | middle ref 0.0530-0.0615  pull 9.13e-05-0.0073
+  last8  sep_pc3     ref 0.0863-0.0918  pull 0.0231-0.0607   | middle ref 0.0750-0.0848  pull 0.0290-0.0781
+  last8  sep_pc3_oos ref 0.0861-0.0917  pull 0.0233-0.0612   | middle ref 0.0751-0.0845  pull 0.0292-0.0785
+  last8  sep_word    ref 0.1467-0.1637  pull 0.0385-0.0765   | middle ref 0.1156-0.1534  pull 0.0533-0.1416
+  last8  q_pc3       ref 0.7016-0.7907  pull 0.0086-0.0273   | middle ref 0.8238-0.8655  pull 0.0555-0.2876
+  last10 same_word   ref 0.5462-0.6391  pull 0.9997-0.9999   | middle ref 0.5034-0.5768  pull 0.9652-0.9993
+  last10 cross_word  ref 0.3082-0.4429  pull 0.9992-0.9999   | middle ref 0.2166-0.2948  pull 0.9371-0.9977
+  last10 other_tok   ref 0.2934-0.4419  pull 0.9991-0.9998   | middle ref 0.2135-0.3094  pull 0.9066-0.9971
+  last10 norm        ref 41-246  pull 120-541   | middle ref 8.7633-70  pull 5.6475-206
+  last10 sep_raw     ref 0.0501-0.0660  pull 3.15e-06-1.60e-05   | middle ref 0.0530-0.0615  pull 5.62e-05-0.0046
+  last10 sep_pc3     ref 0.0856-0.0910  pull 0.0231-0.0591   | middle ref 0.0750-0.0848  pull 0.0237-0.0756
+  last10 sep_pc3_oos ref 0.0854-0.0909  pull 0.0234-0.0594   | middle ref 0.0751-0.0845  pull 0.0234-0.0759
+  last10 sep_word    ref 0.1462-0.1648  pull 0.0399-0.0830   | middle ref 0.1156-0.1534  pull 0.0528-0.1400
+  last10 q_pc3       ref 0.7161-0.8060  pull 0.0083-0.0259   | middle ref 0.8238-0.8655  pull 0.0449-0.2357
+
+=== Extremes over individual pull runs (45 runs, regularised layers) ===
+  min cross_word: 0.9985 (qwen2.5-7b last4 s0)  [n runs 45]
+  min other_tok: 0.9977 (qwen2-7b last8 s0)  [n runs 45]
+  min same_word: 0.9994 (qwen2-7b last8 s0)  [n runs 45]
+  max sep_raw: 3.12e-05 (qwen2.5-7b last4 s1)  [n runs 45]
+
+=== Pretrained - reference (seed-mean reference), regularised layers; max |difference| over models ===
+  last4  cross_word llama-3-8b 0.0094, llama-3.1-8b 0.0087, qwen1.5-7b 0.0144, qwen2-7b 0.0142, qwen2.5-7b 0.0191
+  last4  other_tok  llama-3-8b 0.0158, llama-3.1-8b 0.0145, qwen1.5-7b 0.0164, qwen2-7b 0.0153, qwen2.5-7b 0.0198
+  last4  sep_raw    llama-3-8b -0.0027, llama-3.1-8b -0.0024, qwen1.5-7b -2.04e-04, qwen2-7b -6.73e-04, qwen2.5-7b -8.64e-04
+  last4  sep_pc3    llama-3-8b -9.27e-04, llama-3.1-8b -2.24e-04, qwen1.5-7b 0.0019, qwen2-7b 0.0014, qwen2.5-7b 0.0020
+  last4  norm       llama-3-8b -0.9737, llama-3.1-8b -1.5198, qwen1.5-7b 3.4397, qwen2-7b 2.8436, qwen2.5-7b 5.0037
+  last8  cross_word llama-3-8b 0.0175, llama-3.1-8b 0.0172, qwen1.5-7b 0.0138, qwen2-7b 0.0113, qwen2.5-7b 0.0165
+  last8  other_tok  llama-3-8b 0.0221, llama-3.1-8b 0.0215, qwen1.5-7b 0.0143, qwen2-7b 0.0122, qwen2.5-7b 0.0167
+  last8  sep_raw    llama-3-8b -0.0025, llama-3.1-8b -0.0023, qwen1.5-7b -7.18e-05, qwen2-7b -2.92e-04, qwen2.5-7b -6.38e-04
+  last8  sep_pc3    llama-3-8b -1.64e-04, llama-3.1-8b 3.57e-04, qwen1.5-7b 0.0018, qwen2-7b 0.0013, qwen2.5-7b 0.0016
+  last8  norm       llama-3-8b -0.5956, llama-3.1-8b -0.9758, qwen1.5-7b 3.1839, qwen2-7b 2.6290, qwen2.5-7b 4.4401
+  last10 cross_word llama-3-8b 0.0223, llama-3.1-8b 0.0224, qwen1.5-7b 0.0136, qwen2-7b 0.0113, qwen2.5-7b 0.0172
+  last10 other_tok  llama-3-8b 0.0264, llama-3.1-8b 0.0264, qwen1.5-7b 0.0137, qwen2-7b 0.0121, qwen2.5-7b 0.0170
+  last10 sep_raw    llama-3-8b -0.0026, llama-3.1-8b -0.0025, qwen1.5-7b -4.65e-05, qwen2-7b -2.15e-04, qwen2.5-7b -6.50e-04
+  last10 sep_pc3    llama-3-8b 1.60e-04, llama-3.1-8b 6.36e-04, qwen1.5-7b 0.0017, qwen2-7b 0.0014, qwen2.5-7b 0.0016
+  last10 norm       llama-3-8b -0.4546, llama-3.1-8b -0.7432, qwen1.5-7b 2.9559, qwen2-7b 2.4642, qwen2.5-7b 4.1503
+
+=== 95% bootstrap CI over words of seed-mean centred Sep (other_pc3), regularised layers ===
+  last4  llama-3-8b    baseline        0.0940 [0.0658, 0.1253]  (words 50)
+  last4  llama-3-8b    ta_pull         0.0552 [0.0354, 0.0760]  (words 50)
+  last4  llama-3.1-8b  baseline        0.0944 [0.0655, 0.1269]  (words 50)
+  last4  llama-3.1-8b  ta_pull         0.0611 [0.0394, 0.0842]  (words 50)
+  last4  qwen1.5-7b    baseline        0.0867 [0.0596, 0.1166]  (words 50)
+  last4  qwen1.5-7b    ta_pull         0.0251 [0.0124, 0.0382]  (words 50)
+  last4  qwen2-7b      baseline        0.0906 [0.0627, 0.1217]  (words 50)
+  last4  qwen2-7b      ta_pull         0.0236 [0.0127, 0.0357]  (words 50)
+  last4  qwen2.5-7b    baseline        0.0913 [0.0632, 0.1226]  (words 50)
+  last4  qwen2.5-7b    ta_pull         0.0324 [0.0202, 0.0457]  (words 50)
+  last8  llama-3-8b    baseline        0.0913 [0.0642, 0.1215]  (words 50)
+  last8  llama-3-8b    ta_pull_last8   0.0526 [0.0337, 0.0729]  (words 50)
+  last8  llama-3.1-8b  baseline        0.0918 [0.0637, 0.1229]  (words 50)
+  last8  llama-3.1-8b  ta_pull_last8   0.0607 [0.0397, 0.0832]  (words 50)
+  last8  qwen1.5-7b    baseline        0.0863 [0.0596, 0.1157]  (words 50)
+  last8  qwen1.5-7b    ta_pull_last8   0.0268 [0.0137, 0.0407]  (words 50)
+  last8  qwen2-7b      baseline        0.0875 [0.0606, 0.1170]  (words 50)
+  last8  qwen2-7b      ta_pull_last8   0.0296 [0.0146, 0.0486]  (words 50)
+  last8  qwen2.5-7b    baseline        0.0885 [0.0615, 0.1186]  (words 50)
+  last8  qwen2.5-7b    ta_pull_last8   0.0231 [0.0137, 0.0336]  (words 50)
+  last10 llama-3-8b    baseline        0.0904 [0.0634, 0.1202]  (words 50)
+  last10 llama-3-8b    ta_pull_last10  0.0568 [0.0362, 0.0792]  (words 50)
+  last10 llama-3.1-8b  baseline        0.0910 [0.0632, 0.1218]  (words 50)
+  last10 llama-3.1-8b  ta_pull_last10  0.0591 [0.0379, 0.0820]  (words 50)
+  last10 qwen1.5-7b    baseline        0.0856 [0.0591, 0.1146]  (words 50)
+  last10 qwen1.5-7b    ta_pull_last10  0.0254 [0.0130, 0.0386]  (words 50)
+  last10 qwen2-7b      baseline        0.0875 [0.0608, 0.1168]  (words 50)
+  last10 qwen2-7b      ta_pull_last10  0.0249 [0.0142, 0.0373]  (words 50)
+  last10 qwen2.5-7b    baseline        0.0886 [0.0617, 0.1184]  (words 50)
+  last10 qwen2.5-7b    ta_pull_last10  0.0231 [0.0130, 0.0349]  (words 50)
+
+=== Optional groups (regularised layers, last4) ===
+  llama-3-8b    ta_pull_s3-9   n=7 same_word 0.9999; cross_word 0.9999; other_tok 0.9998; norm 153; sep_raw 2.56e-06; sep_pc3 0.0479; sep_pc3_oos 0.0483; sep_word 0.0604; q_pc3 0.0080; pc3 CI [0.0305, 0.0667]
+                  middle       same_word 0.9564; cross_word 0.9188; norm 7.1249; sep_pc3 0.0656
+  qwen2.5-7b    dora_baseline  n=3 same_word 0.6754; cross_word 0.5366; other_tok 0.5123; norm 378; sep_raw 0.0430; sep_pc3 0.0916; sep_pc3_oos 0.0913; sep_word 0.1544; q_pc3 0.6371; pc3 CI [0.0634, 0.1228]
+                  middle       same_word 0.5740; cross_word 0.2899; norm 69; sep_pc3 0.0845
+  qwen2.5-7b    dora_ta_pull   n=3 same_word 0.9997; cross_word 0.9991; other_tok 0.9990; norm 490; sep_raw 2.57e-05; sep_pc3 0.0368; sep_pc3_oos 0.0368; sep_word 0.1016; q_pc3 0.0266; pc3 CI [0.0232, 0.0515]
+                  middle       same_word 0.9763; cross_word 0.9219; norm 66; sep_pc3 0.0426
+  llama-3-8b    ta_pull_shuf   n=3 same_word 0.9999; cross_word 0.9999; other_tok 0.9999; norm 170; sep_raw 3.73e-06; sep_pc3 0.0563; sep_pc3_oos 0.0567; sep_word 0.0793; q_pc3 0.0081; pc3 CI [0.0365, 0.0774]
+                  middle       same_word 0.9250; cross_word 0.8709; norm 6.2628; sep_pc3 0.0789
+  qwen2.5-7b    ta_pull_shuf   n=3 same_word 0.9997; cross_word 0.9991; other_tok 0.9990; norm 518; sep_raw 2.65e-05; sep_pc3 0.0404; sep_pc3_oos 0.0401; sep_word 0.1039; q_pc3 0.0259; pc3 CI [0.0254, 0.0566]
+                  middle       same_word 0.9697; cross_word 0.9043; norm 64; sep_pc3 0.0478

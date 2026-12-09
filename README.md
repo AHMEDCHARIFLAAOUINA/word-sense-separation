@@ -1,15 +1,21 @@
-# Downstream Effects of Controlling Word-Sense Separation in Large Language Models
+# Widespread Directional Alignment and Partial Word-Sense Recoverability in Fine-Tuned Large Language Models
 
-Code, dataset and result tables for the paper
+Code, dataset and result tables for the manuscript
 
 > Ahmed Charif Laaouina, Shuoran Jiang and Qingcai Chen.
-> *Downstream Effects of Controlling Word-Sense Separation in Large Language Models.*
-> Journal of Artificial Intelligence Research (under review).
+> *Widespread Directional Alignment and Partial Word-Sense Recoverability in Fine-Tuned Large Language Models.*
+> Manuscript in preparation for Neurocomputing.
 
-The paper (1) relates layer-wise word-sense separation to the spectral geometry of the weights in
-thirteen language models, using a new dataset of 1,000 ambiguous SemCor words, and (2) adds a
-sense-aware *pull* loss to LoRA fine-tuning of five decoders on GSM8K and measures the downstream
-effects on GSM8K and eleven other benchmarks.
+Five decoder LLMs are fine-tuned on GSM8K with LoRA, with and without an auxiliary objective that aligns the
+hidden states of different senses of the same word (the *pull* objective), and compared with seed-matched
+reference runs; a control with sense labels shuffled within each word is trained for two models, and a DoRA
+variant for one. The repository contains the training code, the geometry, probe and downstream evaluations, and
+the scripts that produce every number, table and figure of the paper from the saved results.
+
+An earlier version of this repository accompanied a JAIR submission (*Downstream Effects of Controlling
+Word-Sense Separation in Large Language Models*); the code for the layer-wise separation and weight-geometry
+analyses of that version is kept unchanged (`run.py`, `src/analysis/`, `scripts/geometry_separation/`,
+`scripts/openhownet_comparison/`) but is not used by the Neurocomputing manuscript.
 
 ## Contents
 
@@ -21,14 +27,15 @@ effects on GSM8K and eleven other benchmarks.
 | `scripts/dataset/` | building and checking the dataset from SemCor 3.0 |
 | `scripts/geometry_separation/` | Section 4 of the paper: batch runs, spectral truncation, robustness, tables and figures |
 | `scripts/openhownet_comparison/` | Section 4.1: comparison with the OpenHowNet-based measure (run from the OpenHowNet project folder, not included) |
-| `scripts/sense_pull_finetuning/` | Sections 5–6: launchers for the pull-loss runs, evaluation, summaries and tables |
-| `results/tables/` | the result tables of the paper as CSV files (`geometry_separation`, `openhownet_comparison`, `sense_pull_finetuning`) |
-| `results/figures/` | the figures of the paper (PDF) |
+| `scripts/sense_pull_finetuning/` | the fine-tuning runs, the control and DoRA runs, all evaluations, and the scripts that produce the numbers, tables and figures of the Neurocomputing paper (see below) |
+| `results/tables/` | result tables as CSV files; `results/tables/neurocomputing/` holds the summaries behind Sections 5–6 of the Neurocomputing paper |
+| `results/figures/` | figures (PDF); `results/figures/neurocomputing/` holds Figures 2 and 3 |
 | `environment/` | conda environments: `llm_env` (all models except qwen-7b), `qwen7_env` (qwen-7b), `opencompass` (benchmarks) |
 
-The full raw outputs (per-word separation curves for 13 models, weight geometry, truncation results,
-per-item benchmark predictions; about 860 MB) are too large for this repository. They will be archived on
-Zenodo when the paper is published, and the link will be added here.
+The raw per-run outputs (geometry results for 97 runs, probe scores, WiC and GSM8K predictions, benchmark
+predictions, and the 10,000-permutation results) are too large for this repository and are archived on Zenodo
+(link added on release). Scripts read them from `results/analysis/_finetune/`; copy the archive there to
+re-run the analyses.
 
 ## The dataset
 
@@ -54,23 +61,35 @@ Paths are set with environment variables (defaults in brackets):
 
 Models are not included; they are available from their original providers on Hugging Face.
 
-## Reproducing the paper
+## Reproducing the Neurocomputing paper
 
-| Paper | Script |
-|---|---|
-| Separation curves (Section 4.1) | `python run.py --all-models --word <word>`, or `scripts/geometry_separation/batch_run_words.py` for all words |
-| Weight geometry vs separation (Section 4.2) | `src/analysis/compute_geometry.py`, `src/analysis/cross_word.py`, `scripts/geometry_separation/semcor_robustness.py` |
-| Spectral truncation (Section 4.3) | `scripts/geometry_separation/batch_intervention.py`, `intervention_semcor_analysis.py` |
-| Pull-loss fine-tuning (Sections 5–6) | `scripts/sense_pull_finetuning/run_llama_full.py`, `run_qwen_full.py`, `run_pull_layers.py`, `run_llama_10seeds.py` |
-| Benchmarks and tables (Section 6) | `scripts/sense_pull_finetuning/eval_final.py`, `eval_broad.py`, `make_finetuning_tables.py` |
+All commands are run from the repository root. Training and evaluation need GPUs (8x V100 32 GB were used);
+the analysis scripts (last block) need only the saved results and run on a CPU.
 
-The pull loss is implemented in `src/finetune/sense_pull_regulariser.py` and selected with `--loss ta_pull`;
-`ta_pull` is its internal name and appears in the names of the result files. The reference runs use
-`--baseline`. Other loss variants in the code (`--loss ta`, `pushpull`) belong to earlier experiments and
-are not used in the paper.
+| Paper | What | Command / script |
+|---|---|---|
+| §4.2–4.3 | pull runs, 5 models x last 4/8/10 layers x seeds 0–2 (+ LLaMA-3-8B seeds 3–9) and references (`--baseline`) | `scripts/sense_pull_finetuning/run_llama_full.py`, `run_qwen_full.py`, `run_pull_layers.py`, `run_llama_10seeds.py` (training code: `src/finetune/sense_pull_regulariser.py`, `--loss ta_pull --span mean`) |
+| §4.2 | DoRA variant (Qwen2.5-7B, last 4 layers, seeds 0–2) | `scripts/sense_pull_finetuning/run_dora.py` (`src/finetune/sense_pull_regulariser_dora.py`: identical except `use_dora=True`) |
+| §4.4 | label-shuffled control (LLaMA-3-8B, Qwen2.5-7B, last 4 layers, seeds 0–2) | `scripts/sense_pull_finetuning/run_control.py` (`src/finetune/sense_pull_control.py`) |
+| §4.5 | GSM8K (stop rule), eleven benchmarks, WiC | `eval_final.py --eval gsm8k_full --out-dir final_eval_v2`, `run_broad_full.py` / `eval_broad.py`, `eval_wic_adapters.py` |
+| §5 | geometry of every run (1,000 permutations), float32 subset | `run_collapse_validate.py` (`collapse_validate.py`), summary `summarise_collapse_validate.py` |
+| §5.2 | 10,000-permutation tests (45 pull tests; 6 control tests) | `run_perm10k.py` + `summarise_perm10k.py`; `run_perm10k_control.py` + `summarise_perm10k_control.py` |
+| §6.1 | linear probes and empirical null | `probe_features.py`, `linear_probe_adapters.py`, `probe_validate_stats.py` |
+| §4.1 | checks of the evaluation sets (identity and balance for all tokenizers) | `check_eval_sets.py`, `check_probe_truncation.py`, `wic_overlap_check.py` |
+| **Analysis (CPU only)** | | |
+| §5, Table 3 | all Section 5 numbers | `section5_numbers.py` then `table4_tex.py results/analysis/_finetune/section5/summary.csv table_geometry.tex` |
+| §5.3, Table B.1 | decomposition (Eqs. 4–5) | `decompose_sep.py` then `table_decomp_tex.py results/analysis/_finetune/decomposition/per_run.csv table_decomposition.tex` |
+| Fig. 2 | alignment across layers | `fig2_alignment.py` |
+| §6.4 | 11- and 10-benchmark means | `aggregate_broad.py` |
+| §6, Table 5, Tables B.2–B.4, Fig. 3 | all Section 6 numbers | `section6_numbers.py` then `section6_tables.py results/analysis/_finetune/section6/report.txt <out_dir>` |
 
-All settings (LoRA rank 16, α 32, learning rate 1e-4, λ = 1, 1,991 steps, seeds) are listed in
-Appendix A of the paper.
+The outputs of the analysis scripts used for the paper are in `results/tables/neurocomputing/`; re-running the
+scripts on the Zenodo archive reproduces them byte for byte (checked for Sections 5 and 6).
+
+The pull loss is selected with `--loss ta_pull`; `ta_pull` is its internal name and appears in the names of the
+result files, and `ta_pull_shuf` marks the control runs. Other loss variants in the code (`--loss ta`,
+`pushpull`) belong to earlier experiments and are not used in the paper. All training settings are listed in
+Appendix A of the paper (LoRA rank 16, alpha 32, dropout 0.05, AdamW 1e-4 constant, lambda = 1, 1,991 steps).
 
 ## Licence
 
@@ -79,11 +98,11 @@ Code: MIT (`LICENSE`). Dataset and results: CC BY 4.0, with the SemCor/WordNet n
 ## Citation
 
 ```bibtex
-@article{laaouina2026downstream,
-  title   = {Downstream Effects of Controlling Word-Sense Separation in Large Language Models},
+@article{laaouina2026alignment,
+  title   = {Widespread Directional Alignment and Partial Word-Sense Recoverability in Fine-Tuned Large Language Models},
   author  = {Laaouina, Ahmed Charif and Jiang, Shuoran and Chen, Qingcai},
-  journal = {Journal of Artificial Intelligence Research},
+  journal = {Neurocomputing},
   year    = {2026},
-  note    = {Under review}
+  note    = {In preparation}
 }
 ```
